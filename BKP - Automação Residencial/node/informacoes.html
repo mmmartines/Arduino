@@ -1,0 +1,143 @@
+<!DOCTYPE html> 
+<html lang="en" ng-app="myApp" class="no-js"> <!--<![endif]-->  
+<head>  
+  <meta charset="utf-8">
+  <title>Informações</title>
+  <link rel="stylesheet" type="text/css" href="css/default.css"/>
+  <link rel="stylesheet" type="text/css" href="css/estilo.css"/>
+  <link rel="stylesheet" type="text/css" href="css/component.css"/>
+  <script src="lib/socket.io-client/socket.io.js"></script>
+  <script src="lib/angular/angular.js"></script>  
+  <script src="lib/angular-socket-io/socket.js"></script>
+  <script type="text/javascript"> 
+    /* cria um módulo do angular como o socket.io, o lado cliente da aplicação */
+    var app = angular.module('myApp', ['btford.socket-io']).
+    factory('mySocket', function (socketFactory) {
+        return socketFactory();
+    }).
+
+    /* toda vez que algo acontecer dentro do ng-controller declarado acima executas uma das funções */
+    controller('ArduController', function ($scope,mySocket) {
+
+        $scope.alarme = function() {
+            mySocket.emit('alarme');
+        };
+
+        $scope.motor = function() {
+            mySocket.emit('motor');
+        };
+
+        $scope.ledPiscina = function() {
+            mySocket.emit('ledPiscina');
+        };
+
+
+        mySocket.on('valAlarme', function(status){
+              if (status == 0) {
+                  document.getElementById("alarme").style.background = "#0A1B2A";
+              }else if (status == 1) {
+                  document.getElementById("alarme").style.background = "#FA5858";
+                  mySocket.emit('ligado');
+              };
+            });
+
+            mySocket.on('valMotor', function(status){
+              if (status == 1) {
+                  document.getElementById("motor").style.background = "#F4FA58";
+              }else if (status == 0) {
+                  document.getElementById("motor").style.background = "#0A1B2A";
+              };
+            });
+
+            mySocket.on('valLedPiscina', function(status){
+              if (status == 1) {
+                  document.getElementById("luz").style.background = "#F4FA58";
+              }else if (status == 0) {
+                  document.getElementById("luz").style.background = "#0A1B2A";
+              };
+            });        
+
+        window.onload = function(){
+            mySocket.emit('carregaInfo');
+            mySocket.on('cAlarme', function(status){
+              if (status == 0) {
+                  document.getElementById("alarme").style.background = "#0A1B2A";
+              }else if (status == 1) {
+                  document.getElementById("alarme").style.background = "#FA5858";
+              };
+            });
+
+            mySocket.on('cMotor', function(status){
+              if (status == 1) {
+                  document.getElementById("motor").style.background = "#F4FA58";
+              }else if (status == 0) {
+                  document.getElementById("motor").style.background = "#0A1B2A";
+              };
+            });
+
+            mySocket.on('cLedPiscina', function(status){
+              if (status == 1) {
+                  document.getElementById("luz").style.background = "#F4FA58";
+              }else if (status == 0) {
+                  document.getElementById("luz").style.background = "#0A1B2A";
+              };
+            }); 
+
+            mySocket.on('clm35', function(status){
+               document.getElementById("temp").innerHTML = "Temperatura: " + status.toFixed(0)+ "ºC";
+               if (status < 20) {
+                document.getElementById("temp").style.background = "#00BFFF";
+              }else if(status >= 20 && status < 30){
+                document.getElementById("temp").style.background = "#FACC2E";
+              }else{
+                document.getElementById("temp").style.background = "#FA5858";
+              };
+            });           
+        }
+
+      setInterval(function(){mySocket.emit('lm35')}, 10000);
+        
+      mySocket.on('valTemp', function(valor){
+         document.getElementById("temp").innerHTML = "Temperatura: " + valor.toFixed(0) + "ºC";
+         if (valor < 20) {
+            document.getElementById("temp").style.background = "#00BFFF";
+         }else if(valor >= 20 && valor < 30){
+            document.getElementById("temp").style.background = "#FACC2E";
+         }else{
+            document.getElementById("temp").style.background = "#FA5858";
+         };
+      });
+});
+</script>  
+</head>
+ <body class="center clearfix"> 
+  <header>
+    <h1><a href="index.html" title="Automação Residêncial"><span></span></a></h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="piso1.html">Piso Superior</a></li>
+                <li><a href="piso2.html">Piso Inferior</a></li>
+                <li><a href="#">Informações</a></li>
+            </ul>
+        </nav>
+  </header>
+  <section class="chamada">
+    <h2>{{"Informações"}}</h2>
+  <div ng-controller="ArduController">
+
+  <!-- ng-click: Executa a função declarava no botão.-->  
+  <button  class="botao" ng-click="alarme()" id="alarme">Alarme Jardim</button>
+  <button  class="botao" ng-click="motor()" id="motor">Motor Piscina</button>
+  <button  class="botao" ng-click="ledPiscina()" id="luz">Luz da Piscina</button>
+  <button class="botao" id="temp"></button>
+  </div>
+   </section>
+    
+    <footer>
+    <small class="copyright">
+          <p>Copyright © 2014 - Todos os Direitos Reservados ao Desenvolvedor</p>
+        </small>
+  </footer>
+</body>
+</html>

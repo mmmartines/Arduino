@@ -1,0 +1,158 @@
+<!DOCTYPE html> 
+<html lang="en" ng-app="myApp" class="no-js"> <!--<![endif]-->  
+<head>  
+  <meta charset="utf-8">
+  <title>Piso Inferior</title>
+  <link rel="stylesheet" type="text/css" href="css/default.css"/>
+  <link rel="stylesheet" type="text/css" href="css/estilo.css"/>
+  <link rel="stylesheet" type="text/css" href="css/component.css"/>
+  <script src="lib/socket.io-client/socket.io.js"></script>
+  <script src="lib/angular/angular.js"></script>  
+  <script src="lib/angular-socket-io/socket.js"></script>
+  <script type="text/javascript"> 
+    /* cria um módulo do angular como o socket.io, o lado cliente da aplicação */
+    var app = angular.module('myApp', ['btford.socket-io']).
+    factory('mySocket', function (socketFactory) {
+        return socketFactory();
+    }).
+
+    /* toda vez que algo acontecer dentro do ng-controller declarado acima executas uma das funções */
+    controller('ArduController', function ($scope,mySocket) {
+
+        $scope.sala = function() {
+            mySocket.emit('sala');
+        };
+
+        $scope.cozinha = function() {
+            mySocket.emit('cozinha');
+        };
+
+        $scope.despensa = function() {
+            mySocket.emit('despensa');
+        };
+
+        $scope.garagem = function() {
+            mySocket.emit('garagem');
+        };
+
+        $scope.varanda = function() {
+            mySocket.emit('varanda');
+        };
+
+        mySocket.on('valSala', function(status){
+            if (status == 1) {
+                document.getElementById("sala").style.background = "#F4FA58";
+            }else if (status == 0) {
+                document.getElementById("sala").style.background = "#0A1B2A";
+            };
+        });
+
+        mySocket.on('valCoz', function(status){
+            if (status == 0) {
+                document.getElementById("coz").style.background = "#F4FA58";
+            }else if (status == 1) {
+                document.getElementById("coz").style.background = "#0A1B2A";
+            };
+        });
+
+        mySocket.on('valDes', function(status){
+            if (status == 1) {
+                document.getElementById("des").style.background = "#F4FA58";
+            }else if (status == 0) {
+                document.getElementById("des").style.background = "#0A1B2A";
+            };
+        });
+
+        mySocket.on('valVar', function(status){
+            if (status == 1) {
+                document.getElementById("var").style.background = "#F4FA58";
+            }else if (status == 0) {
+                document.getElementById("var").style.background = "#0A1B2A";
+            };
+        });
+
+        mySocket.on('valGar', function(status){
+            if (status == 0) {
+                document.getElementById("gar").style.background = "#F4FA58";
+            }else if (status == 1) {
+                document.getElementById("gar").style.background = "#0A1B2A";
+            };
+        });
+
+        window.onload = function(){
+            mySocket.emit('carregarP2');
+            mySocket.on('cSala', function(status){
+              if (status == 1) {
+                  document.getElementById("sala").style.background = "#F4FA58";
+              }else if (status == 0) {
+                  document.getElementById("sala").style.background = "#0A1B2A";
+              };
+            });
+
+            mySocket.on('cCozinha', function(status){
+              if (status == 0) {
+                  document.getElementById("coz").style.background = "#F4FA58";
+              }else if (status == 1) {
+                  document.getElementById("coz").style.background = "#0A1B2A";
+              };
+            });
+
+            mySocket.on('cDespensa', function(status){
+              if (status == 1) {
+                  document.getElementById("des").style.background = "#F4FA58";
+              }else if (status == 0) {
+                  document.getElementById("des").style.background = "#0A1B2A";
+              };
+            });
+
+            mySocket.on('cVaranda', function(status){
+              if (status == 1) {
+                  document.getElementById("var").style.background = "#F4FA58";
+              }else if (status == 0) {
+                  document.getElementById("var").style.background = "#0A1B2A";
+              };
+            });
+
+            mySocket.on('cGaragem', function(status){
+              if (status == 0) {
+                  document.getElementById("gar").style.background = "#F4FA58";
+              }else if (status == 1) {
+                  document.getElementById("gar").style.background = "#0A1B2A";
+              };
+            });
+        }
+});
+</script>  
+</head>
+
+<body class="center clearfix"> 
+  <header>
+    <h1><a href="index.html" title="Automação Residêncial"><span></span></a></h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="piso1.html">Piso Superior</a></li>
+                <li><a href="#">Piso Inferior</a></li>
+                <li><a href="informacoes.html">Informações</a></li>
+            </ul>
+        </nav>
+  </header>
+  <section class="chamada">
+    <h2>{{"Piso Inferior"}}</h2>
+    <div ng-controller="ArduController">
+      <!-- ng-click: Executa a função declarava no botão.-->  
+      <button class="botaos" ng-click="sala()" id="sala">Sala</button>
+      <button class="botaos" ng-click="cozinha()" id="coz">Cozinha</button>
+      <button class="botaos" ng-click="despensa()" id="des">Despensa</button>
+      <button class="botaos" ng-click="garagem()" id="gar">Garagem</button>
+      <button class="botaos" ng-click="varanda()" id="var">Varanda</button>
+    </div>
+  </section>
+    
+    <footer>
+    <small class="copyright">
+          <p>Copyright © 2014 - Todos os Direitos Reservados ao Desenvolvedor</p>
+        </small>
+  </footer>
+</body>
+</html>

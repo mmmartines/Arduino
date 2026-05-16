@@ -1,0 +1,45 @@
+@font-face {
+	font-family: "Flaticon";
+	src: url("flaticon.eot");
+	src: url("flaticon.eot#iefix") format("embedded-opentype"),
+	url("flaticon.woff") format("woff"),
+	url("flaticon.ttf") format("truetype"),
+	url("flaticon.svg") format("svg");
+	font-weight: bold;
+	font-style: normal;
+}
+[class^="flaticon-"]:before, [class*=" flaticon-"]:before,
+[class^="flaticon-"]:after, [class*=" flaticon-"]:after {   
+	font-family: Flaticon;
+    font-size: 130%;
+	padding:0px;
+	font-style: normal;
+	margin-left: 0px;
+}.flaticon-exclamation3:before {
+	content: "\e000";
+}
+.flaticon-fire14:before {
+	content: "\e001";
+}
+.flaticon-ok4:before {
+	content: "\e002";
+}
+.flaticon-rain41:before {
+	content: "\e003";
+}
+.flaticon-raining:before {
+	content: "\e004";
+}
+.flaticon-small32:before {
+	content: "\e005";
+}
+.flaticon-sun70:before {
+	content: "\e006";
+}
+.flaticon-thermometer14:before {
+	content: "\e007";
+	color:lightblue;
+}
+.flaticon-weather15:before {
+	content: "\e008";
+}

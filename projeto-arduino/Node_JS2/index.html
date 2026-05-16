@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Console Arduino</title>
+ 
+<style>
+* { font-family:tahoma; font-size:12px; padding:0px; margin:0px; }
+p { line-height:18px; }
+div { width:500px; margin-left:auto; margin-right:auto;}
+#content { padding:5px; background:#486eb5; border-radius:5px; overflow-y: scroll;
+		border:1px solid #486eb5; margin-top:10px; height: 160px; color:#c8e2e9; }
+
+#status { width:100%; display:block; float:left; margin-top:15px; text-align: center; font-weight: bold;}
+.botao{ padding: 10px; margin-top: 20px; color: blue;}
+
+.botao {
+			  background: #76b4de;
+			  background-image: -webkit-linear-gradient(top, #76b4de, #2980b9);
+			  background-image: -moz-linear-gradient(top, #76b4de, #2980b9);
+			  background-image: -ms-linear-gradient(top, #76b4de, #2980b9);
+			  background-image: -o-linear-gradient(top, #76b4de, #2980b9);
+			  background-image: linear-gradient(to bottom, #76b4de, #2980b9);
+			  -webkit-border-radius: 7;
+			  -moz-border-radius: 7;
+			  border-radius: 7px;
+			  text-shadow: 1px 1px 3px #666666;
+			  font-family: Arial;
+			  color: #ffffff;
+			  font-size: 12px;
+			  padding: 11px 20px 10px 20px;
+			  text-decoration: none;
+			  text-align: center;
+			}
+
+			.botao:hover {
+			  background: #3cb0fd;
+			  background-image: -webkit-linear-gradient(top, #3cb0fd, #7ab1d6);
+			  background-image: -moz-linear-gradient(top, #3cb0fd, #7ab1d6);
+			  background-image: -ms-linear-gradient(top, #3cb0fd, #7ab1d6);
+			  background-image: -o-linear-gradient(top, #3cb0fd, #7ab1d6);
+			  background-image: linear-gradient(to bottom, #3cb0fd, #7ab1d6);
+			  text-decoration: none;
+			}
+
+</style>
+
+
+
+
+</head>
+<body>
+<div id="content"></div>
+<div>
+<span id="status">Connecting...</span>
+
+	<button id="led01" class="botao" value="2">Quarto 01</button>
+	<button id="led01" class="botao" value="3">Quarto 02</button>
+	<button id="led01" class="botao" value="4">Sala Jantar</button>
+	<button id="led01" class="botao" value="5">Corredor</button>
+	<button id="led01" class="botao" value="6">Banheiro</button>
+	<button id="led01" class="botao" value="7">Sala Estar</button>
+	<button id="led01" class="botao" value="8">Cozinha</button>
+	<button id="led01" class="botao" value="9">Lavanderia</button>
+	<button id="led01" class="botao" value="10">Varanda</button>
+	<button id="led01" class="botao" value="13">Led 13</button>
+</div>
+ 
+<script src="http://ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js"></script>
+<script src="client.js"></script>
+</body>
+</html>

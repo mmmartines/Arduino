@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt">
+    <head>
+        <meta charset="UTF-8"/>
+        <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"> 
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+        <title>Automação Inclusiva</title>
+        <meta name="description" content="Automação Inclusiva" />
+        <meta name="keywords" content="automação residencial, inclusão, ifpr" />
+        <meta name="author" content="Igor Amadeu Alves Leite" />
+        <link rel="shortcut icon" href="../favicon.ico">
+
+        <link rel="stylesheet" type="text/css" href="css/links.css" />
+        <link rel="stylesheet" type="text/css" href="css/default.css" />
+        <link rel="stylesheet" type="text/css" href="css/component.css" />
+        <link rel="stylesheet" type="text/css" href="css/flaticon.css"> 
+        <script src="js/jquery.js"></script>
+        <script src="js/modernizr.custom.js"></script>
+
+        <script>
+
+            $(document).ready(function () {
+                $(".icone").click(function () {
+                    var cor = $(this).css("color");
+                    console.log(cor);
+                    if (cor == "rgb(71, 163, 218)") {
+                        $(this).css("color", "#FF9900");
+                    }
+                    else {
+                        $(this).css("color", "rgb(71, 163, 218)");
+                    }
+                });
+            });
+
+        </script>
+
+
+    </head>
+
+
+    <body>
+        <div class="container">
+            <header class="clearfix">
+                <span>Um Novo Olhar na Automação para Deficientes Físicos</span>
+                <h1>AUTOMAÇÃO INCLUSIVA</h1>
+                <nav>
+                    <a href="http://www.automacaoinclusiva.com.br" data-info="Sobre o Projeto"><i class="flaticon-businessman275"></i></a>
+                    <a href="#" data-info="Equipe"><i class="flaticon-button44"></i></a>
+                    <a href="#" data-info="Contato"><i class="flaticon-call55"></i></a>
+                </nav>
+            </header>	
+            <div class="main">
+                <nav class="cbp-hsmenu-wrapper" id="cbp-hsmenu-wrapper">
+                    <div class="cbp-hsinner" style="text-align: center;">
+                        <ul class="cbp-hsmenu">
+                            <li>
+                                <a href="#">Primeiro Andar</a>
+                                <ul class="cbp-hssubmenu">
+                                    <li><a href="#"><i class="icone flaticon-electronic55"></i><span>Sala</span></a></li>
+                                    <li><a href="#"><i class="icone flaticon-garage13"></i><span>Garagem</span></a></li>
+                                    <li><a href="#"><i class="icone flaticon-park15"></i><span>Varanda</span></a></li>
+                                    <li><a href="#"><i class="icone flaticon-steam8"></i><span>Cozinha</span></a></li>
+                                    <li><a href="#"><i class="icone flaticon-washingmachine3"></i><span>Lavanderia</span></a></li>
+                                </ul>
+                            </li>
+                            <li>
+                                <a href="#">Segundo Andar</a>
+                                <ul class="cbp-hssubmenu">
+                                    <li><a href="#"><i class="icone flaticon-beds12"></i><span>Quarto 1</span></a></li>
+                                    <li><a href="#"><i class="icone flaticon-bed44"></i><span>Quarto 2</span></a></li>
+                                    <li><a href="#"><i class="icone flaticon-computers"></i><span>Escritório</span></a></li>
+                                    <li><a href="#"><i class="icone flaticon-bath13"></i><span>Banheiro</span></a></li>
+                                </ul>
+                            </li>
+                            <li>
+                                <a href="#">Área Externa</a>
+                                <ul class="cbp-hssubmenu">
+                                    <li><a href="#"><i class="icone flaticon-beach23"></i><span>Piscina Iluminação</span></a></li>
+                                    <li><a href="#"><i class="icone flaticon-pools"></i><span>Piscina Motor</span></a></li>
+                                    <li><a href="#"><i class="icone flaticon-police22"></i><span>Alarme</span></a></li>
+                                </ul>
+                            </li>
+                            <li>
+                                <a href="#">Sensores</a>
+                                <ul class="cbp-hssubmenu">
+                                    <li><a href="#"><i class="icone flaticon-fire50"></i><span>Incêndio</span></a></li>
+                                    <li><a href="#"><i class="icone flaticon-raindrops2"></i><span>Chuva</span></a></li>
+                                    <li><a href="#"><i class="icone flaticon-thermometer73"></i><span>Temperatura</span></a></li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                </nav>
+            </div>
+        </div>
+        <script src="js/cbpHorizontalSlideOutMenu.min.js"></script>
+        <script>
+            var menu = new cbpHorizontalSlideOutMenu(document.getElementById('cbp-hsmenu-wrapper'));
+        </script>
+    </body>
+</html>

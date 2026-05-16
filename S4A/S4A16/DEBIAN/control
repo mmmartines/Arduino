@@ -1,0 +1,10 @@
+Package: S4A
+Version: 1.6
+Architecture: i386
+Maintainer: Smalltalk programming group of Citilab <scratch@citilab.eu>
+Installed-Size: 55912
+Depends: libc6 (>= 2.4), libcairo2 (>= 1.8.6), libglib2.0-0 (>= 2.20.1), libpango1.0-0 (>= 1.24.1), libv4l-0 (>= 0.5.0)
+Section: multiverse/devel
+Priority: optional
+Homepage: http://s4a.cat
+Description: A customized version of Scratch (http://scratch.mit.edu) prepared to interact with Arduino boards.

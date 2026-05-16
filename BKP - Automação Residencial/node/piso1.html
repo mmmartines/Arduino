@@ -1,0 +1,137 @@
+<!DOCTYPE html> 
+<html lang="en" ng-app="myApp" class="no-js"> <!--<![endif]-->  
+<head>  
+  <meta charset="utf-8">
+  <title>Piso Superior</title>
+  <link rel="stylesheet" type="text/css" href="css/default.css"/>
+  <link rel="stylesheet" type="text/css" href="css/estilo.css"/>
+  <link rel="stylesheet" type="text/css" href="css/component.css"/>
+  <script src="lib/socket.io-client/socket.io.js"></script>
+  <script src="lib/angular/angular.js"></script>  
+  <script src="lib/angular-socket-io/socket.js"></script>
+  <script type="text/javascript"> 
+    /* cria um módulo do angular como o socket.io, o lado cliente da aplicação */
+    var app = angular.module('myApp', ['btford.socket-io']).
+    factory('mySocket', function (socketFactory) {
+        return socketFactory();
+    }).
+
+    /* toda vez que algo acontecer dentro do ng-controller declarado acima executas uma das funções */
+    controller('ArduController', function ($scope,mySocket) {
+
+        $scope.quarto1 = function() {
+            mySocket.emit('quarto1');
+        };
+
+        $scope.quarto2 = function() {
+            mySocket.emit('quarto2');
+        };
+
+        $scope.banheiro = function() {
+            mySocket.emit('banheiro');
+        };
+
+        $scope.escritorio = function() {
+            mySocket.emit('escritorio');
+        };
+
+        mySocket.on('valQ1', function(status){
+            if (status == 0) {
+                document.getElementById("q1").style.background = "#F4FA58";
+            }else if (status == 1) {
+                document.getElementById("q1").style.background = "#0A1B2A";
+            };
+        });
+
+        mySocket.on('valQ2', function(status){
+            if (status == 0) {
+                document.getElementById("q2").style.background = "#F4FA58";
+            }else if (status == 1) {
+                document.getElementById("q2").style.background = "#0A1B2A";
+            };
+        });
+
+        mySocket.on('valBan', function(status){
+            if (status == 1) {
+                document.getElementById("ban").style.background = "#F4FA58";
+            }else if (status == 0) {
+                document.getElementById("ban").style.background = "#0A1B2A";
+            };
+        });
+
+        mySocket.on('valEsc', function(status){
+            if (status == 1) {
+                document.getElementById("esc").style.background = "#F4FA58";
+            }else if (status == 0) {
+                document.getElementById("esc").style.background = "#0A1B2A";
+            };
+        });
+
+        window.onload = function(){
+            mySocket.emit('carregarP1');
+            mySocket.on('cQuarto1', function(status){
+              if (status == 0) {
+                  document.getElementById("q1").style.background = "#F4FA58";
+              }else if (status == 1) {
+                  document.getElementById("q1").style.background = "#0A1B2A";
+              };
+            });
+
+            mySocket.on('cQuarto2', function(status){
+              if (status == 0) {
+                  document.getElementById("q2").style.background = "#F4FA58";
+              }else if (status == 1) {
+                  document.getElementById("q2").style.background = "#0A1B2A";
+              };
+            });
+
+            mySocket.on('cBanheiro', function(status){
+              if (status == 1) {
+                  document.getElementById("ban").style.background = "#F4FA58";
+              }else if (status == 0) {
+                  document.getElementById("ban").style.background = "#0A1B2A";
+              };
+            });
+
+            mySocket.on('cEscritorio', function(status){
+              if (status == 1) {
+                  document.getElementById("esc").style.background = "#F4FA58";
+              }else if (status == 0) {
+                  document.getElementById("esc").style.background = "#0A1B2A";
+              };
+            });
+            
+        }
+});
+</script>  
+</head>
+
+<body class="center clearfix"> 
+  <header>
+    <h1><a href="index.html" title="Automação Residêncial"><span></span></a></h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="#">Piso Superior</a></li>
+                <li><a href="piso2.html">Piso Inferior</a></li>
+                <li><a href="informacoes.html">Informações</a></li>
+            </ul>
+        </nav>
+  </header>
+  <section class="chamada">
+    <h2>{{"Piso Superior"}}</h2>
+    <div ng-controller="ArduController">
+      <button class="botao" ng-click="quarto1()" id="q1">Quarto 1</button>
+      <button class="botao" ng-click="quarto2()" id="q2">Quarto 2</button>
+      <button class="botao" ng-click="banheiro()" id="ban">Banheiro</button>
+      <button class="botao" ng-click="escritorio()" id="esc">Escritório</button>
+    </div>
+  </section>
+    
+    <footer>
+    <small class="copyright">
+          <p>Copyright © 2014 - Todos os Direitos Reservados ao Desenvolvedor</p>
+        </small>
+  </footer>
+</body>
+</html>
